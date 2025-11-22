@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Your Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600;700&family=Lora:wght@400;600;700&family=Raleway:wght@300;400;600;700&family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .designer {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .panel {
+      padding: 40px 28px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      overflow-y: auto;
+      height: 100vh;
+    }
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+    }
+    .field { margin: 14px 0 18px; }
+    .label { display: block; margin-bottom: 8px; font-size: 13px; color: #cfcfcf; }
+    .text-input, .file-input, .color-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #121212;
+      color: var(--text);
+      outline: none;
+    }
+    .actions { display: flex; gap: 12px; margin-top: 8px; }
+    .preview-wrap {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .download-actions {
+      flex-shrink: 0;
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+    }
+    .link { color: var(--muted); text-decoration: none; }
+    .right-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 40px;
+      height: 100vh;
+      overflow-y: auto;
+      position: sticky;
+      top: 0;
+    }
+    .invite-card {
+      background: #151515;
+      max-height: calc(100vh - 160px);
+    }
+    .invite-card-inner { padding: 36px; }
+    .invite-title { font-weight: 700; }
+    .swatch {
+      width: 22px; height: 22px; border-radius: 6px; display: inline-block; margin-left: 8px; box-shadow: 0 0 16px rgba(0,0,0,0.4);
+      vertical-align: middle;
+    }
+    .template-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .template-card {
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.08);
+      transition: all 0.2s ease;
+      background: #0f0f0f;
+    }
+    .template-card:hover {
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .template-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(157,125,255,0.3);
+    }
+    .template-preview {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .modern-preview {
+      background: radial-gradient(120% 120% at 80% 0%, rgba(157,125,255,0.4) 0%, rgba(110,169,255,0.3) 30%, rgba(17,17,17,1) 70%),
+                  url('https://images.unsplash.com/photo-1557683316-973673baf926?w=400&h=500&fit=crop') center/cover;
+    }
+    .wedding-preview {
+      background: radial-gradient(120% 120% at 80% 0%, rgba(212,175,55,0.4) 0%, rgba(212,175,55,0.3) 30%, rgba(17,17,17,1) 70%),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=500&fit=crop') center/cover;
+    }
+    .birthday-preview {
+      background: radial-gradient(120% 120% at 80% 0%, rgba(255,107,157,0.4) 0%, rgba(255,107,157,0.3) 30%, rgba(17,17,17,1) 70%),
+                  url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=500&fit=crop') center/cover;
+    }
+    .corporate-preview {
+      background: radial-gradient(120% 120% at 80% 0%, rgba(44,90,160,0.4) 0%, rgba(44,90,160,0.3) 30%, rgba(17,17,17,1) 70%),
+                  url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=500&fit=crop') center/cover;
+    }
+    .minimal-preview {
+      background: radial-gradient(120% 120% at 80% 0%, rgba(26,26,26,0.4) 0%, rgba(26,26,26,0.3) 30%, rgba(17,17,17,1) 70%),
+                  url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=500&fit=crop') center/cover;
+    }
+    .template-name {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #cfcfcf;
+      text-align: center;
+      font-weight: 500;
+    }
+    .font-select {
+      font-size: 14px;
+    }
+    .font-select option {
+      padding: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="designer">
+    <aside class="panel">
+      <h2>Templates</h2>
+      <div class="template-gallery" id="templateGallery">
+        <div class="template-card" data-template="modern">
+          <div class="template-preview modern-preview"></div>
+          <div class="template-name">Modern Party</div>
+        </div>
+        <div class="template-card" data-template="wedding">
+          <div class="template-preview wedding-preview"></div>
+          <div class="template-name">Elegant Wedding</div>
+        </div>
+        <div class="template-card" data-template="birthday">
+          <div class="template-preview birthday-preview"></div>
+          <div class="template-name">Birthday Fun</div>
+        </div>
+        <div class="template-card" data-template="corporate">
+          <div class="template-preview corporate-preview"></div>
+          <div class="template-name">Corporate</div>
+        </div>
+        <div class="template-card" data-template="minimal">
+          <div class="template-preview minimal-preview"></div>
+          <div class="template-name">Minimalist</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 32px;">Customize</h2>
+      <div class="field">
+        <label class="label">Invite color</label>
+        <input id="colorInput" class="color-input" type="color" value="#9d7dff" />
+      </div>
+      <div class="field">
+        <label class="label">Photo</label>
+        <input id="photoInput" class="file-input" type="file" accept="image/*" />
+      </div>
+      <div class="field">
+        <label class="label">Image overlay (dim)</label>
+        <input id="overlayInput" class="text-input" type="range" min="0" max="0.8" step="0.02" value="0.25" />
+      </div>
+      <div class="field" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div>
+          <label class="label">Hue</label>
+          <input id="hueInput" class="text-input" type="range" min="0" max="360" step="1" value="0" />
+        </div>
+        <div>
+          <label class="label">Saturation</label>
+          <input id="satInput" class="text-input" type="range" min="0.5" max="2" step="0.05" value="1" />
+        </div>
+        <div>
+          <label class="label">Brightness</label>
+          <input id="brightInput" class="text-input" type="range" min="0.5" max="1.5" step="0.05" value="1" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Event name</label>
+        <input id="titleInput" class="text-input" type="text" placeholder="Midnight Soirée" />
+      </div>
+      <div class="field">
+        <label class="label">Title size</label>
+        <input id="titleSize" class="text-input" type="range" min="24" max="64" step="1" value="42" />
+      </div>
+      <div class="field">
+        <label class="label">Date & time</label>
+        <input id="dateInput" class="text-input" type="text" placeholder="Sat • Dec 14 • 8:00 PM" />
+      </div>
+      <div class="field">
+        <label class="label">Location</label>
+        <input id="locationInput" class="text-input" type="text" placeholder="The Atrium • Downtown" />
+      </div>
+      <div class="field">
+        <label class="label">Group name / tagline</label>
+        <input id="tagInput" class="text-input" type="text" placeholder="Hosted by The Circle" />
+      </div>
+      <div class="field">
+        <label class="label">Font family</label>
+        <select id="fontInput" class="text-input font-select">
+          <option value="Inter" style="font-family: Inter;">Inter</option>
+          <option value="Playfair Display" style="font-family: 'Playfair Display';">Playfair Display</option>
+          <option value="Montserrat" style="font-family: Montserrat;">Montserrat</option>
+          <option value="Lora" style="font-family: Lora;">Lora</option>
+          <option value="Raleway" style="font-family: Raleway;">Raleway</option>
+          <option value="Merriweather" style="font-family: Merriweather;">Merriweather</option>
+          <option value="Poppins" style="font-family: Poppins;">Poppins</option>
+          <option value="Crimson Text" style="font-family: 'Crimson Text';">Crimson Text</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Alignment</label>
+        <select id="alignInput" class="text-input">
+          <option value="center" selected>Center</option>
+          <option value="left">Left</option>
+        </select>
+      </div>
+      <div class="field" style="display:flex; gap:12px; align-items:center;">
+        <div style="flex:1;">
+          <label class="label">Title color</label>
+          <input id="titleColor" class="color-input" type="color" value="#ffffff" />
+        </div>
+        <div style="flex:1;">
+          <label class="label">Detail color</label>
+          <input id="detailColor" class="color-input" type="color" value="#cfcfcf" />
+        </div>
+      </div>
+      <div class="field" style="display:flex; gap:12px; align-items:center;">
+        <div style="flex:1;">
+          <label class="label">Text color (global)</label>
+          <input id="globalTextColor" class="color-input" type="color" value="#ffffff" />
+        </div>
+        <div style="flex:1;">
+          <label class="label">Apply globally</label>
+          <select id="applyGlobalText" class="text-input">
+            <option value="off">Off</option>
+            <option value="on">On</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Text shadow</label>
+        <input id="shadowInput" class="text-input" type="range" min="0" max="24" step="1" value="8" />
+      </div>
+      <div class="actions">
+        <a class="link" href="index.html">← Back</a>
+      </div>
+    </aside>
+    <section class="right-preview">
+      <div class="preview-wrap">
+        <div id="card" class="invite-card">
+          <img id="cardImage" class="invite-image" src="https://images.unsplash.com/photo-1557683316-973673baf926?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Invite preview" referrerpolicy="no-referrer" />
+          <div id="imageOverlay" class="image-overlay"></div>
+          <div class="invite-card-inner">
+            <div id="cardTitle" class="invite-title">Midnight Soirée</div>
+            <div id="cardDate" class="invite-detail">Sat • Dec 14 • 8:00 PM</div>
+            <div id="cardLocation" class="invite-detail">The Atrium • Downtown</div>
+            <div id="cardTag" class="invite-tag">Hosted by The Circle</div>
+          </div>
+        </div>
+      </div>
+      <div class="download-actions">
+        <button id="downloadBtn" class="cta">Download PNG</button>
+      </div>
+    </section>
+  </main>
+  <script src="designer.js"></script>
+</body>
+</html>
